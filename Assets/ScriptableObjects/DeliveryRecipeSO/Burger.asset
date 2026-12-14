@@ -16,3 +16,4 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 4eb805e55450a3549ae9f256f0329d90, type: 2}
   - {fileID: 11400000, guid: ceacbbf683790524b94836e620d62cbc, type: 2}
   recipeName: Burger
+  timeBonus: 3

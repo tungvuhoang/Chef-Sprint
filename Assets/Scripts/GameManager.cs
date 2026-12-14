@@ -6,6 +6,8 @@ public class GameManager : MonoBehaviour
     public static GameManager Instance { get; private set; }
 
     public event EventHandler OnStateChanged;
+    public event EventHandler OnGamePaused;
+    public event EventHandler OnGameUnpaused;
 
     private enum State
     {
@@ -16,10 +18,11 @@ public class GameManager : MonoBehaviour
     }
 
     private State state;
-    private float waitingToStartTimer = 1f;
     private float countdownToStartTimer = 3f;
     private float gamePlayingTimer;
-    private float gamePlayingTimerMax = 20f;
+    private float gamePlayingTimerStart = 60f;   
+    private float gamePlayingTimerCap = 60f;     
+    private bool isGamePaused = false;
 
     private void Awake()
     {
@@ -27,17 +30,26 @@ public class GameManager : MonoBehaviour
         state = State.WaitingToStart;
     }
 
+    private void Start()
+    {
+        GameInput.Instance.OnPauseAction += GameInput_OnPauseAction;
+        GameInput.Instance.OnInteractions += Instance_OnInteractions;
+    }
+
+    private void Instance_OnInteractions(object sender, EventArgs e)
+    {
+        if (state == State.WaitingToStart)
+        {
+            state = State.CountdownToStart;
+            OnStateChanged?.Invoke(this, EventArgs.Empty);
+        }
+    }
+
     private void Update()
     {
         switch (state)
         {
             case State.WaitingToStart:
-                waitingToStartTimer -= Time.deltaTime;
-                if (waitingToStartTimer < 0f)
-                {
-                    state = State.CountdownToStart;
-                    OnStateChanged?.Invoke(this, EventArgs.Empty);
-                }
                 break;
 
             case State.CountdownToStart:
@@ -45,7 +57,7 @@ public class GameManager : MonoBehaviour
                 if (countdownToStartTimer < 0f)
                 {
                     state = State.GamePlaying;
-                    gamePlayingTimer = gamePlayingTimerMax;
+                    gamePlayingTimer = gamePlayingTimerStart;
                     OnStateChanged?.Invoke(this, EventArgs.Empty);
                 }
                 break;
@@ -64,9 +76,30 @@ public class GameManager : MonoBehaviour
         }
     }
 
+    private void GameInput_OnPauseAction(object sender, EventArgs e)
+    {
+        TogglePauseGame();
+    }
+
+    public void TogglePauseGame()
+    {
+        isGamePaused = !isGamePaused;
+
+        if (isGamePaused)
+        {
+            Time.timeScale = 0f;
+            OnGamePaused?.Invoke(this, EventArgs.Empty);
+        }
+        else
+        {
+            Time.timeScale = 1f;
+            OnGameUnpaused?.Invoke(this, EventArgs.Empty);
+        }
+    }
+
     public bool IsGamePlaying()
     {
-        return state == State.GamePlaying;
+        return state == State.GamePlaying && !isGamePaused;
     }
 
     public bool IsCountdownToStartActive()
@@ -86,6 +119,16 @@ public class GameManager : MonoBehaviour
 
     public float GetGamePlayingTimerNormalized()
     {
-        return 1 - (gamePlayingTimer / gamePlayingTimerMax);
+        return Mathf.Clamp01(gamePlayingTimer / gamePlayingTimerCap);
+    }
+
+    public float GetGamePlayingTimer()
+    {
+        return gamePlayingTimer;
+    }
+
+    public void AddTime(float seconds)
+    {
+        gamePlayingTimer = Mathf.Min(gamePlayingTimer + seconds, gamePlayingTimerCap);
     }
 }

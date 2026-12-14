@@ -16,3 +16,4 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 2b7f3083c25955842814895350018939, type: 2}
   - {fileID: 11400000, guid: 287d63021f5e72247b76ed822a5b223b, type: 2}
   recipeName: Salad
+  timeBonus: 3

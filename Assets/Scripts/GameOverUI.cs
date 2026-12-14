@@ -5,13 +5,21 @@ using UnityEngine.UI;
 public class GameOverUI : MonoBehaviour
 {
     [SerializeField] private TextMeshProUGUI recipesDeliveredText;
+    [SerializeField] private TextMeshProUGUI highScoreText;
+    [SerializeField] private TextMeshProUGUI newRecordText;
     [SerializeField] private Button playAgainButton;
+    [SerializeField] private Button mainMenuButton;
 
     private void Awake()
     {
         playAgainButton.onClick.AddListener(() =>
         {
             Loader.Load(Loader.Scene.GameScene);
+        });
+
+        mainMenuButton.onClick.AddListener(() =>
+        {
+            Loader.Load(Loader.Scene.MainMenuScene);
         });
     }
 
@@ -28,7 +36,12 @@ public class GameOverUI : MonoBehaviour
         {
             Show();
 
-            recipesDeliveredText.text = DeliveryManager.Instance.GetSuccessfulRecipesAmount().ToString();
+            int recipes = DeliveryManager.Instance.GetSuccessfulRecipesAmount();
+            bool isNewRecord = HighScore.TrySet(recipes);
+
+            recipesDeliveredText.text = "Số đơn làm được: " + recipes.ToString();
+            highScoreText.text = "Kỷ lục: " + HighScore.Get();
+            newRecordText.gameObject.SetActive(isNewRecord);
         }
         else
         {
@@ -36,6 +49,15 @@ public class GameOverUI : MonoBehaviour
         }
     }
 
-    private void Show() { gameObject.SetActive(true); }
-    private void Hide() { gameObject.SetActive(false); }
+    private void Show()
+    {
+        gameObject.SetActive(true);
+
+        playAgainButton.Select();
+    }
+
+    private void Hide()
+    {
+        gameObject.SetActive(false);
+    }
 }

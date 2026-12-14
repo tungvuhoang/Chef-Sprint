@@ -81,6 +81,7 @@ public class DeliveryManager : MonoBehaviour
                 if (plateContentsMatchesRecipe)
                 {
                     // Giao đúng
+                    GameManager.Instance.AddTime(waitingRecipeSO.timeBonus);
                     waitingRecipeSOList.RemoveAt(i);
                     successfulRecipesAmount++;
 
