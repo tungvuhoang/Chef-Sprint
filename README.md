@@ -2,13 +2,13 @@
 
 Cook to order in a 3D kitchen. You start with **60 seconds**. Each correct delivery adds time, up to the 60-second limit. How many dishes can you serve before the clock runs out?
 
-**[Download the Windows demo](https://drive.google.com/file/d/1S_98JWjcpEfHkEwmqdLmqC2BI2_qeMcX/view?usp=sharing)** · **[Watch gameplay (51 seconds)](docs/ChefSprint-Gameplay.mp4)**
+**[Download the Windows demo](https://github.com/tungvuhoang/Chef-Sprint/releases/latest/download/ChefSprint-Windows-x64.zip)** · **[Watch gameplay (51 seconds)](docs/ChefSprint-Gameplay.mp4)**
 
 [![A chef preparing a MEGA Burger, with pending orders on the left and the timer on the right](docs/images/gameplay.jpg)](docs/ChefSprint-Gameplay.mp4)
 
 ## Play
 
-Download and extract `Chef Sprint Build.rar`, then run `Chef Sprint.exe` from the extracted folder. The interface is in Vietnamese. Click **Chơi** to play, then press **E** to start the three-second countdown.
+Download and extract `ChefSprint-Windows-x64.zip`, then open the `Chef Sprint` folder and run `Chef Sprint.exe`. The interface is in Vietnamese. Click **Chơi** to play, then press **E** to start the three-second countdown.
 
 | Action | Keyboard |
 | --- | --- |
